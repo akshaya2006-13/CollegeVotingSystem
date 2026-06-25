@@ -1,0 +1,28 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# ASP.NET Core settings
+appsettings.Development.json
+
+# NuGet packages
+packages/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
