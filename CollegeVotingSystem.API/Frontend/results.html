@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Results</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Election Results</h2>
+
+<div id="results"></div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+
+async function load() {
+
+    const res = await fetch(`${API}/admin/results`);
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(r => {
+        html += `
+        <div class="card">
+            <h3>${r.candidateName}</h3>
+            <p>${r.votes}</p>
+        </div>`;
+    });
+
+    document.getElementById("results").innerHTML = html;
+}
+
+load();
+
+</script>
+
+</body>
+</html>

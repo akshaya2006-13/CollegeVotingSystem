@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+
+<button onclick="loadVoters()">Pending Students</button>
+<button onclick="loadCandidates()">Pending Candidates</button>
+<button onclick="loadResults()">Results</button>
+
+<button onclick="logout()">Logout</button>
+
+<div id="data"></div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+
+async function loadVoters() {
+
+    const res = await fetch(`${API}/admin/pending-voters`);
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(s => {
+        html += `
+        <div class="card">
+            ${s.fullName}
+            <button onclick="approve(${s.id})">Approve</button>
+        </div>`;
+    });
+
+    dataDiv().innerHTML = html;
+}
+
+async function approve(id) {
+    await fetch(`${API}/admin/approve-voter/${id}`, { method: "PUT" });
+    loadVoters();
+}
+
+async function loadCandidates() {
+
+    const res = await fetch(`${API}/admin/pending-candidates`);
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(c => {
+        html += `
+        <div class="card">
+            ${c.fullName}
+            <button onclick="approveCandidate(${c.id})">Approve</button>
+        </div>`;
+    });
+
+    dataDiv().innerHTML = html;
+}
+
+async function approveCandidate(id) {
+    await fetch(`${API}/admin/approve-candidate/${id}`, { method: "PUT" });
+    loadCandidates();
+}
+
+async function loadResults() {
+
+    const res = await fetch(`${API}/admin/results`);
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(r => {
+        html += `
+        <div class="card">
+            <h3>${r.candidateName}</h3>
+            <p>Votes: ${r.votes}</p>
+        </div>`;
+    });
+
+    dataDiv().innerHTML = html;
+}
+
+function dataDiv() {
+    return document.getElementById("data");
+}
+
+</script>
+<script>
+    const user = requireRole("Admin");
+</script>
+
+
+</body>
+</html>

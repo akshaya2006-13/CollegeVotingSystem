@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply Candidate</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Candidate Application</h2>
+
+<button onclick="applyCandidate()">Apply</button>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+async function applyCandidate() {
+
+    const user = getUser();
+
+    const res = await fetch(`${API}/candidate/apply`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            userId: user.id
+        })
+    });
+
+    alert(await res.text());
+}
+</script>
+
+</body>
+</html>

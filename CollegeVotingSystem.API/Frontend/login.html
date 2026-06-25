@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+async function login() {
+
+    const res = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            email: email.value,
+            password: password.value
+        })
+    });
+
+    if (!res.ok) {
+        alert("Login Failed");
+        return;
+    }
+
+    const user = await res.json();
+
+    saveUser(user);
+
+    if (user.role === "Admin") {
+        window.location = "admin-dashboard.html";
+    } else {
+        window.location = "student-dashboard.html";
+    }
+}
+</script>
+
+</body>
+</html>

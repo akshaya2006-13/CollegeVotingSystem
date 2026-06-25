@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Dashboard</h2>
+
+<button onclick="window.location='candidate-apply.html'">
+Apply as Candidate
+</button>
+
+<button onclick="window.location='voting.html'">
+Vote Now
+</button>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+    const user = requireRole("Student");
+</script>
+
+</body>
+</html>

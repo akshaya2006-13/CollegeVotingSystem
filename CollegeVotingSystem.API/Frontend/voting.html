@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voting</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Vote for President</h2>
+
+<div id="candidates"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+load();
+
+async function load() {
+
+    const res = await fetch(`${API}/vote/candidates`);
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(c => {
+        html += `
+        <div class="card">
+            <h3>${c.fullName}</h3>
+            <p>${c.collegeId}</p>
+            <button onclick="vote(${c.id})">Vote</button>
+        </div>`;
+    });
+
+    document.getElementById("candidates").innerHTML = html;
+}
+
+async function vote(candidateId) {
+
+    const user = getUser();
+
+    const res = await fetch(`${API}/vote/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            voterId: user.id,
+            candidateId: candidateId
+        })
+    });
+
+    alert(await res.text());
+}
+</script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+    const user = requireLogin();
+</script>
+<script>
+    redirectIfLoggedIn();
+</script>
+
+
+</body>
+</html>
